@@ -1,173 +1,50 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AMB82-mini × Gemma 4 × AI Agent RoboCar 期末報告 | 周恩慈</title>
-  <style>
-    :root {
-      --bg: #eef2f5;
-      --card: #ffffff;
-      --ink: #14212b;
-      --road: #37444f;
-      --lane: #f2c230;
-      --sig: #0e8a7d;
-      --sig-light: #e2f4f1;
-      --mute: #5d6b76;
-      --line: #cfd8df;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font: 16px/1.7 "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
-    }
-    header {
-      background: var(--road);
-      color: #fff;
-      padding: 48px 20px 38px;
-      border-bottom: 5px solid var(--lane);
-    }
-    .wrap { max-width: 960px; margin: 0 auto; }
-    h1 { margin: 0 0 8px; font-size: clamp(26px, 4.5vw, 40px); line-height: 1.2; }
-    header p { margin: 4px 0; color: #d7e0e6; }
-    nav {
-      position: sticky; top: 0; z-index: 10;
-      background: var(--ink); display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto;
-    }
-    nav a {
-      color: #cfd8df; text-decoration: none; padding: 4px 10px; border-radius: 6px; white-space: nowrap; font-size: 14px;
-    }
-    nav a:hover { background: var(--sig); color: #fff; }
-    main { padding: 26px 20px 56px; }
-    section {
-      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-      padding: 22px 24px; margin-bottom: 18px;
-    }
-    h2 {
-      margin: 0 0 10px; font-size: 21px;
-      border-left: 5px solid var(--sig); padding-left: 12px;
-    }
-    ul, ol { margin: 6px 0 0; padding-left: 22px; }
-    li { margin-bottom: 6px; }
-    .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
-    .node {
-      background: var(--sig-light); border: 1px solid #8fd3c9;
-      padding: 8px 12px; border-radius: 8px; font-weight: 600; font-size: 14px;
-    }
-    figure { margin: 12px 0 0; background: #f8fafb; border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
-    figure img { width: 100%; height: auto; border-radius: 6px; display: block; }
-    figcaption { font-size: 13px; color: var(--mute); margin-top: 8px; }
-    pre {
-      background: #101a22; color: #d7e0e6; padding: 14px; border-radius: 8px;
-      overflow: auto; font-size: 13px; line-height: 1.5; margin: 10px 0 0;
-    }
-    footer { text-align: center; color: var(--mute); font-size: 14px; padding: 16px 0 36px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Agent RoboCar 專題報告｜周恩慈</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7f6;--card:#fff;--ink:#132a2a;--mute:#4d6663;--board:#0d5c56;--on:#fff;--cu:#a8561c;--line:#c5d6d3;--fill:#fff1c2;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1b1b;--card:#162828;--ink:#e6f0ee;--mute:#9db8b4;--board:#17756d;--cu:#e79a5c;--line:#2d4a48;--fill:#574718;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1b1b;--card:#162828;--ink:#e6f0ee;--mute:#9db8b4;--board:#17756d;--cu:#e79a5c;--line:#2d4a48;--fill:#574718;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Noto Sans TC",sans-serif}
+header{background:var(--board);color:var(--on);padding:48px 20px 36px}
+main,header div,nav div{max-width:780px;margin:auto}
+h1{font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.35;margin:0 0 12px;font-weight:900}
+nav{padding:12px 20px;border-bottom:1px solid var(--line);font-size:.9rem}
+nav a{color:var(--cu);margin-right:14px;display:inline-block}
+main{padding:0 20px 60px}
+h2{margin:44px 0 12px;font-size:1.35rem;border-bottom:3px solid var(--cu);padding-bottom:4px}
+h3{margin:20px 0 6px;font-size:1.05rem}
+.fill{background:var(--fill);color:var(--ink);padding:0 6px;border-radius:3px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:.93rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.flow{display:flex;flex-direction:column;align-items:center}
+.n{width:min(100%,420px);background:var(--card);border:2px solid var(--board);border-radius:6px;padding:8px 14px;text-align:center}
+.n.d{border-style:dashed;border-color:var(--cu)}
+.a{color:var(--cu);font-size:.85rem;padding:3px;text-align:center}
+.shot{border:2px dashed var(--line);padding:36px 16px;text-align:center;color:var(--mute);margin:12px 0}
+img,video{max-width:100%}
+</style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <h1>AMB82-mini × Gemma 4 × AI Agent RoboCar</h1>
-      <p>國立臺灣海洋大學 電機工程學系 EE3B｜01353129 周恩慈</p>
-    </div>
-  </header>
-
-  <nav>
-    <a href="#s1">1. 目標</a>
-    <a href="#s2">2. 人員</a>
-    <a href="#s3">3. 架構</a>
-    <a href="#s4">4. 方塊圖</a>
-    <a href="#s5">5. 流程</a>
-    <a href="#s6">6. 除錯</a>
-    <a href="#s7">7. 驗證</a>
-    <a href="#s8">8. 成果展示</a>
-    <a href="#s9">9. 心得</a>
-  </nav>
-
-  <main class="wrap">
-    <section id="s1">
-      <h2>1. 專題題目與目標</h2>
-      <p>以先前 <strong>AI Agent RoboCar</strong> 提案為基礎，整合 <strong>AMB82-mini</strong> 影像擷取與 Android 端 <strong>Gemma 4</strong> 多模態視覺辨識概念，建立「感知 → 思考 → 行動」閉環導航與工具呼叫架構。</p>
-    </section>
-
-    <section id="s2">
-      <h2>2. 實作人員</h2>
-      <ul>
-        <li>姓名：周恩慈</li>
-        <li>學號：01353129</li>
-        <li>系級：國立臺灣海洋大學 電機工程學系 EE3B</li>
-      </ul>
-    </section>
-
-    <section id="s3">
-      <h2>3. 軟硬體架構與開發環境</h2>
-      <ul>
-        <li>影像與車體規劃：AMB82-mini 攝影機模組、Wi-Fi 串流、超音波感測與雙馬達驅動底盤。</li>
-        <li>推論與控制層：Android 端 Gemma 4 視覺理解、工具呼叫（<code>move_forward</code>、<code>turn</code>、<code>read_distance</code>、<code>stop</code>）。</li>
-        <li>發布環境：GitHub Pages 靜態報告部署。</li>
-      </ul>
-    </section>
-
-    <section id="s4">
-      <h2>4. 系統方塊圖</h2>
-      <div class="flow">
-        <div class="node">使用者指令</div><span>→</span>
-        <div class="node">AMB82-mini 擷取</div><span>→</span>
-        <div class="node">Gemma 4 / LLM 思考</div><span>→</span>
-        <div class="node">工具層 API</div><span>→</span>
-        <div class="node">車載韌體與緊急煞車</div>
-      </div>
-      <figure>
-        <img src="IMG_7615.png" alt="AI Agent RoboCar 提案階段架構圖" />
-        <figcaption>提案階段（vibe-AI_Agent_RoboCar）沿用之系統架構與概念圖。</figcaption>
-      </figure>
-    </section>
-
-    <section id="s5">
-      <h2>5. 操作流程</h2>
-      <ol>
-        <li>啟動攝影機與網路連線，對準目標物或賽道取得畫面。</li>
-        <li>由 Gemma 4 / Agent 解析場景與指令，輸出結構化工具呼叫。</li>
-        <li>車載端執行動作並回傳 Observation，遇障礙由本機韌體優先煞車。</li>
-      </ol>
-    </section>
-
-    <section id="s6">
-      <h2>6. 軟硬體整合與除錯紀錄</h2>
-      <ul>
-        <li>部署與快取：GitHub Pages 初期曾因檔案位置、分支建置狀態與瀏覽器快取出現 404 或舊版畫面，改以確認根目錄 <code>index.html</code> 與強制重整排除。</li>
-        <li>安全邊界：模型推論存在延遲，因此距離過近的煞車邏輯必須留在車載韌體，不交由 LLM 等待。</li>
-        <li>素材校對：整合概念圖與展示圖時需同步核對檔名大小寫與畫面文字正確性。</li>
-      </ul>
-    </section>
-
-    <section id="s7">
-      <h2>7. 系統驗證流程</h2>
-      <ol>
-        <li>核對 1～9 章節內容、學號系級與圖片路徑是否完整載入。</li>
-        <li>檢查工具呼叫參數定義與「感知 → 思考 → 行動」回報邏輯是否閉環。</li>
-        <li>以桌機與行動裝置開啟 GitHub Pages 網址確認排版無破圖。</li>
-      </ol>
-    </section>
-
-    <section id="s8">
-      <h2>8. 成果展示（圖片 / 展示說明）</h2>
-      <figure>
-        <img src="demo-showcase.jpg" alt="AMB82-mini × Gemma 4 期末成果展示圖" />
-        <figcaption>期末展示視覺圖（目前為概念展示，尚待補錄實機操作影片）。</figcaption>
-      </figure>
-      <pre>[Status] 報告網頁與視覺展示圖已整合
-[Note] 實機錄影若補拍完成，可於此區新增 &lt;video&gt; 或 YouTube 連結</pre>
-    </section>
-
-    <section id="s9">
-      <h2>9. 個人心得報告</h2>
-      <p>將原本的 RoboCar 提案收斂成完整的九大章節報告後，更能清楚呈現系統分層與安全邊界。若後續有時間補齊實機串流錄影與實際辨識數據，整份專題的驗證會更完整。</p>
-    </section>
-  </main>
-
-  <footer>© 2026 周恩慈 (01353129) · 國立臺灣海洋大學電機系 EE3B</footer>
+<header><div><h1>AI Agent RoboCar<br>AMB82-mini × Android Gemma 4</h1><p>01353129　周恩慈</p></div></header>
+<nav><div><a href="#s1">題目</a><a href="#s2">人員</a><a href="#s3">功能</a><a href="#s4">方塊圖</a><a href="#s5">流程</a><a href="#s6">除錯</a><a href="#s7">驗證</a><a href="#s8">成果</a><a href="#s9">心得</a></div></nav>
+<main>
+<section id="s1"><h2>1. 實作題目</h2><p>AI Agent RoboCar：以 AMB82-mini 串接 Android 手機上的 Gemma 4，讓使用者用自然語言指揮小車。本題延續我的提案<a href="https://zhc5881.github.io/vibe-AI_Agent_RoboCar/">「AI Agent RoboCar 互動學習航線」</a>，並將原提案的 ESP32 改為 AMB82-mini，加入鏡頭影像。</p><p>目前進度：已有系統設計與瀏覽器模擬器，實機功能待整合驗證。</p></section>
+<section id="s2"><h2>2. 實作人員</h2><div class="scroll"><table><tr><th>學號</th><th>姓名</th><th>系級</th></tr><tr><td>01353129</td><td>周恩慈</td><td>國立臺灣海洋大學 電機工程學系 EE3B</td></tr></table></div></section>
+<section id="s3"><h2>3. 系統功能說明</h2><ul><li>語言指令：例如「前進 3 格，右轉，前進 2 格」，由 Gemma 4 拆成工具呼叫。</li><li>影像理解：AMB82-mini 拍照，Gemma 4 描述前方場景，輔助決策。</li><li>工具：move_forward(n)、turn(left｜right｜back)、read_distance()、stop()。</li><li>回報與修正：每個動作回傳 Observation，模型據此調整下一步。</li><li>安全：距離過近、斷線或逾時，由車上韌體直接停車。</li></ul></section>
+<section id="s4"><h2>4. 系統方塊圖及運作說明</h2><div class="flow"><div class="n">使用者輸入指令（Android App）</div><div class="a">↓</div><div class="n">Gemma 4（手機端推論，輸出工具呼叫）</div><div class="a">↓</div><div class="n">Android App 檢查參數，經 Wi-Fi 送出 HTTP 指令</div><div class="a">↓</div><div class="n">AMB82-mini（鏡頭、控制、緊急煞車）</div><div class="a">↓</div><div class="n">雙馬達驅動板＋兩輪底盤／前、左、右 HC-SR04</div></div><p>影像與距離由 AMB82-mini 回傳給 App，再交給 Gemma 4，形成「感知 → 思考 → 行動」閉環。模型不直接控制馬達，只能呼叫定義好的工具。</p><div class="scroll"><table><tr><th>層級</th><th>元件</th><th>負責工作</th></tr><tr><td>決策</td><td>Gemma 4 E2B（LiteRT-LM）</td><td>理解指令與影像、規劃動作</td></tr><tr><td>橋接</td><td>Android App</td><td>介面、參數檢查、通訊</td></tr><tr><td>控制</td><td>AMB82-mini（Arduino IDE）</td><td>HTTP API、馬達、感測、煞車</td></tr><tr><td>執行</td><td>驅動板、馬達、超音波、電池穩壓</td><td>移動與量測</td></tr></table></div></section>
+<section id="s5"><h2>5. 軟體流程圖及設計流程</h2><div class="flow"><div class="n">輸入指令</div><div class="a">↓</div><div class="n">讀取距離與影像</div><div class="a">↓</div><div class="n">Gemma 4 產生下一個工具呼叫</div><div class="a">↓</div><div class="n">格式與參數合法？否則停車並提示</div><div class="a">↓</div><div class="n">執行動作；前方過近立即煞車</div><div class="a">↓</div><div class="n">回傳 Observation</div><div class="a">↓</div><div class="n">任務完成則 stop()，否則回到讀取距離與影像</div></div><h3>設計流程</h3><ol><li>在模擬器驗證工具呼叫邏輯。</li><li>測試馬達前進、後退、轉彎。</li><li>讀取超音波並在序列埠顯示距離。</li><li>建立 /forward、/turn、/distance、/stop、/capture 介面。</li><li>開發 Android App 並加入 Gemma 4。</li><li>加入逾時停車與煞車後整合測試。</li></ol></section>
+<section id="s6"><h2>6. 軟硬體整合與除錯</h2><div class="scroll"><table><tr><th>檢查重點</th><th>處理方式</th></tr><tr><td>HC-SR04 的 Echo 為 5V</td><td>以分壓或電位轉換降到 3.3V，再接 AMB82-mini。</td></tr><tr><td>馬達啟動時開發板重開</td><td>馬達與控制板分開穩壓供電，並共地。</td></tr><tr><td>超音波互相干擾或讀值跳動</td><td>三顆輪流觸發，取多次中位數。</td></tr><tr><td>手機連不到車</td><td>確認同一網段、IP 與區網 HTTP 權限。</td></tr><tr><td>模型輸出格式錯誤</td><td>拒絕執行並停車。</td></tr><tr><td>推論延遲</td><td>煞車邏輯放在韌體，每個動作設逾時。</td></tr></table></div><p>整合時先把車輪架高，確認方向正確後再落地。</p></section>
+<section id="s7"><h2>7. 系統驗證流程</h2><div class="scroll"><table><tr><th>項目</th><th>方法</th><th>通過標準</th><th>結果</th></tr><tr><td>模擬器</td><td>輸入示範指令</td><td>動作順序正確</td><td>待測</td></tr><tr><td>馬達</td><td>各方向測 10 次</td><td>方向全部正確</td><td>待測</td></tr><tr><td>測距</td><td>10、30、50 公分比對尺量</td><td>誤差 3 公分內</td><td>待測</td></tr><tr><td>煞車</td><td>前方放障礙測 10 次</td><td>10 次皆不碰撞</td><td>待測</td></tr><tr><td>指令解析</td><td>20 句中文指令</td><td>至少 16 句正確</td><td>待測</td></tr><tr><td>斷線保護</td><td>行進中關閉 Wi-Fi</td><td>1 秒內停車</td><td>待測</td></tr></table></div></section>
+<section id="s8"><h2>8. 成果展示</h2><video src="demo.mp4" controls playsinline preload="metadata" style="width:100%"></video><p>模擬動畫：小車依指令前進、右轉、前進，遇障礙煞車。此為流程模擬，非實機拍攝。</p><img src="https://zhc5881.github.io/vibe-AI_Agent_RoboCar/IMG_7615.png" alt="提案的產品概念圖與系統架構"><p>提案階段概念圖。</p><p><a href="https://zhc5881.github.io/vibe-AI_Agent_RoboCar/#sim">開啟瀏覽器模擬器</a></p></section>
+<section id="s9"><h2>9. 個人心得報告</h2><p>規劃這個專題讓我發現，讓語言模型「開車」的重點不是讓它控制一切，而是劃清分工。模型適合理解指令和規劃步驟，但推論需要時間，煞車這類安全動作必須由車上韌體立即處理。</p><p>把功能包成工具後，每一步要做什麼、回報什麼都變得清楚，也方便分段測試。先用模擬器確認邏輯，再移到實體車，可以減少同時排查軟體與硬體問題的困難。接下來我希望完成實機整合，用實測數據檢查設計是否可行。</p></section>
+</main>
 </body>
 </html>
