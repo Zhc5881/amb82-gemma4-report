@@ -1,175 +1,39 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AMB82-mini 串接 Android Gemma 4 視覺辨識應用</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #111827;
-      --text: #e5e7eb;
-      --muted: #9ca3af;
-      --accent: #38bdf8;
-      --border: #1f2937;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "Noto Sans TC", system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-    }
-    header {
-      padding: 48px 24px 32px;
-      border-bottom: 1px solid var(--border);
-      background: linear-gradient(180deg, #0b1220, var(--bg));
-    }
-    .container { max-width: 960px; margin: 0 auto; }
-    h1 { margin: 0 0 8px; font-size: 2rem; }
-    .meta { color: var(--muted); font-size: 0.95rem; }
-    nav {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(15, 23, 42, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 24px;
-    }
-    nav .container { display: flex; gap: 12px; overflow-x: auto; font-size: 0.9rem; }
-    nav a { color: var(--muted); text-decoration: none; white-space: nowrap; }
-    nav a:hover { color: var(--accent); }
-    section {
-      margin: 24px auto;
-      padding: 24px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-    h2 { margin-top: 0; color: var(--accent); font-size: 1.35rem; }
-    code, pre {
-      background: #0b1020;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 2px 6px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-    pre { padding: 14px; overflow-x: auto; }
-    .diagram { width: 100%; height: auto; background: #0b1020; border-radius: 8px; padding: 12px; }
-    .placeholder {
-      border: 1px dashed #374151;
-      border-radius: 8px;
-      padding: 16px;
-      color: var(--muted);
-      background: #0b1020;
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="container">
-      <h1>1. 實作題目：AMB82-mini 串接 Android Gemma 4 視覺辨識應用</h1>
-      <div class="meta">2. 實作人員：01353129 周恩慈（國立臺灣海洋大學 電機系 EE3B）</div>
-    </div>
-  </header>
-
-  <nav>
-    <div class="container">
-      <a href="#sec-3">3. 功能</a>
-      <a href="#sec-4">4. 方塊圖</a>
-      <a href="#sec-5">5. 流程圖</a>
-      <a href="#sec-6">6. 整合除錯</a>
-      <a href="#sec-7">7. 驗證</a>
-      <a href="#sec-8">8. 成果展示</a>
-      <a href="#sec-9">9. 心得</a>
-    </div>
-  </nav>
-
-  <main class="container">
-    <section id="sec-3">
-      <h2>3. 系統功能說明</h2>
-      <ul>
-        <li><strong>影像擷取與串流</strong>：由 AMB82-mini 拍攝數學公式或實驗畫面，透過 Wi-Fi / HTTP（或 RTSP/MJPEG）傳送至 Android 端。</li>
-        <li><strong>邊緣視覺推論</strong>：Android 端呼叫 Gemma 4 多模態模型進行公式辨識與結構化輸出。</li>
-        <li><strong>結果呈現與回傳</strong>：顯示 LaTeX 語法與辨識狀態，並可留存紀錄供後續驗證。</li>
-      </ul>
-    </section>
-
-    <section id="sec-4">
-      <h2>4. 系統方塊圖及系統運作說明</h2>
-      <svg class="diagram" viewBox="0 0 860 170" xmlns="http://www.w3.org/2000/svg">
-        <rect x="20" y="35" width="210" height="90" rx="10" fill="#1e293b" stroke="#38bdf8"/>
-        <text x="125" y="72" fill="#e5e7eb" text-anchor="middle" font-size="15">AMB82-mini</text>
-        <text x="125" y="98" fill="#9ca3af" text-anchor="middle" font-size="12">CMOS 影像擷取 / Wi-Fi</text>
-
-        <line x1="230" y1="80" x2="320" y2="80" stroke="#38bdf8" stroke-width="2.5"/>
-        <polygon points="320,80 308,73 308,87" fill="#38bdf8"/>
-        <text x="275" y="66" fill="#9ca3af" text-anchor="middle" font-size="12">HTTP/串流</text>
-
-        <rect x="325" y="35" width="230" height="90" rx="10" fill="#1e293b" stroke="#38bdf8"/>
-        <text x="440" y="72" fill="#e5e7eb" text-anchor="middle" font-size="15">Android 裝置</text>
-        <text x="440" y="98" fill="#9ca3af" text-anchor="middle" font-size="12">Gemma 4 視覺模型推論</text>
-
-        <line x1="555" y1="80" x2="635" y2="80" stroke="#38bdf8" stroke-width="2.5"/>
-        <polygon points="635,80 623,73 623,87" fill="#38bdf8"/>
-
-        <rect x="640" y="35" width="200" height="90" rx="10" fill="#1e293b" stroke="#38bdf8"/>
-        <text x="740" y="72" fill="#e5e7eb" text-anchor="middle" font-size="15">UI / 結果輸出</text>
-        <text x="740" y="98" fill="#9ca3af" text-anchor="middle" font-size="12">LaTeX 顯示與紀錄</text>
-      </svg>
-      <p>運作時先由 AMB82-mini 取得影像並送至同區網下的 Android 端；Android 端完成前處理後送入 Gemma 4 模型推論，最後輸出對應的 LaTeX 算式。</p>
-    </section>
-
-    <section id="sec-5">
-      <h2>5. 軟體流程圖及軟體設計流程</h2>
-      <svg class="diagram" viewBox="0 0 860 120" xmlns="http://www.w3.org/2000/svg">
-        <rect x="15" y="30" width="145" height="60" rx="8" fill="#172554" stroke="#60a5fa"/>
-        <text x="87" y="65" fill="#e5e7eb" text-anchor="middle" font-size="13">初始化 Wi-Fi/相機</text>
-        <rect x="190" y="30" width="145" height="60" rx="8" fill="#172554" stroke="#60a5fa"/>
-        <text x="262" y="65" fill="#e5e7eb" text-anchor="middle" font-size="13">擷取影格 / 傳送</text>
-        <rect x="365" y="30" width="155" height="60" rx="8" fill="#172554" stroke="#60a5fa"/>
-        <text x="442" y="65" fill="#e5e7eb" text-anchor="middle" font-size="13">影像縮放與 Prompt</text>
-        <rect x="550" y="30" width="145" height="60" rx="8" fill="#172554" stroke="#60a5fa"/>
-        <text x="622" y="65" fill="#e5e7eb" text-anchor="middle" font-size="13">Gemma 4 推論</text>
-        <rect x="725" y="30" width="120" height="60" rx="8" fill="#172554" stroke="#60a5fa"/>
-        <text x="785" y="65" fill="#e5e7eb" text-anchor="middle" font-size="13">輸出 LaTeX</text>
-      </svg>
-      <p>設計上採模組化拆解：硬體端專注穩定抓圖與網路傳輸，模型端固定 Prompt 格式以降低多餘標記，並保留可直接以檔案路徑測試的 fallback 流程。</p>
-    </section>
-
-    <section id="sec-6">
-      <h2>6. 軟硬體整合與除錯</h2>
-      <ul>
-        <li><strong>路徑與副檔名比對</strong>：測試時曾因輸入副檔名與實際檔案不一致導致找不到影像，改為核對檔名（如 <code>.jpg</code>）並使用明確路徑後恢復正常。</li>
-        <li><strong>前端元件相容性</strong>：互動式上傳元件在部分環境會卡在未偵測到檔案，改採直接路徑輸入可穩定觸發推論。</li>
-        <li><strong>網路與逾時控管</strong>：建議固定同一區網 SSID、降低單次推論最大 Token 數並記錄回傳耗時。</li>
+        <li><strong>路徑與副檔名比對：</strong>測試時曾因輸入副檔名與實際檔案不一致（如 <code>.jpg</code> 與 <code>.png</code> 混淆）導致找不到影像，改為統一命名並核對大小寫後排除。</li>
+        <li><strong>網頁部署快取與檔案位置：</strong>確認 <code>index.html</code> 位於儲存庫根目錄（<code>main</code> 分支）並透過 Actions 追蹤建置狀態，避免出現 404 錯誤。</li>
+        <li><strong>傳輸穩定度最佳化：</strong>調整影像解析度與擷取頻率，降低 Wi-Fi 傳輸延遲與模型推論等待時間。</li>
       </ul>
     </section>
 
     <section id="sec-7">
       <h2>7. 系統驗證流程</h2>
       <ol>
-        <li>確認 AMB82-mini 串流或測試影像可正常讀取（無損毀、方向正確）。</li>
-        <li>執行 Gemma 4 推論並比對輸出字串是否包含多餘控制字元。</li>
-        <li>將輸出 LaTeX 與原圖人工交叉比對正確性（目前已完成公式樣本 <code>V_{ab} = \int_{a}^{b} E(r) dr</code> 的推論驗證）。</li>
+        <li>確認 AMB82-mini 供電正常且攝影機畫面無過曝或模糊。</li>
+        <li>於相同光源條件下測試不同角度的物件影像，確認 Gemma 4 辨識內容一致。</li>
+        <li>檢查網頁端 9 大章節排版、圖片/影片連結與跨裝置瀏覽（手機與平板）顯示正常。</li>
       </ol>
     </section>
 
     <section id="sec-8">
-      <h2>8. 成果展示（影片或圖片說明）</h2>
-      <pre>辨識輸出範例：V_{ab} = \int_{a}^{b} E(r) dr</pre>
-      <div class="placeholder">
-        請在此替換為你的實際截圖或示範影片：例如 <code>&lt;img src="demo.jpg" alt="AMB82 與辨識結果" /&gt;</code> 或 <code>&lt;video src="demo.mp4" controls&gt;&lt;/video&gt;</code>。
+      <h2>8. 成果展示（影片 / 圖片說明）</h2>
+      <pre>辨識輸出範例：
+[Target Detected] 展示主角（絨毛娃娃 / AI-絨毛長頸鹿）
+[Model] Gemma 4 (On-Device Vision)
+[Status] 影像擷取與辨識流程驗證完成</pre>
+      <div class="media-box">
+        <strong>展示影片 / 實作截圖區</strong>
+        <p>若有上傳影片（例如 <code>demo.mp4</code>），把這行換成：<br />
+        <code>&lt;video src="demo.mp4" controls style="width:100%;border-radius:8px;"&gt;&lt;/video&gt;</code></p>
       </div>
     </section>
 
     <section id="sec-9">
       <h2>9. 個人心得報告</h2>
-      <p>
-        透過這次將嵌入式影像擷取與多模態模型串接的練習，我更清楚軟硬體邊界在哪裡：模型準度固然重要，但檔案路徑、傳輸穩定度與防呆測試往往決定能不能順利交件。
-        （建議補上你實際在 AMB82-mini 與 Android 端聯調時遇到的延遲、記憶體或功耗觀察。）
-      </p>
+      <p>透過這次將嵌入式影像開發板 AMB82-mini 與多模態模型 Gemma 4 結合，讓我體會到軟硬體整合除了功能跑得通之外，檔案路徑、副檔名一致性與部署流程的細節往往才是決定成敗的關鍵。從一開始在 GitHub Pages 上處理檔案上傳與頁面部署，到最後完成完整的九大章節網頁報告，整個除錯與驗證的過程讓我對嵌入式系統與 AI 應用落地有了更實際的掌握。</p>
     </section>
   </main>
+
+  <footer>
+    © 2026 周恩慈 (01353129) - 國立臺灣海洋大學電機系 EE3B
+  </footer>
 </body>
 </html>
