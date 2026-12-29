@@ -1,3 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMB82-mini × Gemma 4 嵌入式視覺辨識報告 | 周恩慈</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #0f766e;
+      --accent-light: #ccfbf1;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #0f766e, #115e59);
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 8px; font-size: 1.8rem; }
+    header p { margin: 4px 0; opacity: 0.92; font-size: 0.95rem; }
+    main {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 16px 48px;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+      color: var(--accent);
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
+    }
+    ul, ol { margin: 8px 0 0; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .flow-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .node {
+      background: var(--accent-light);
+      color: #115e59;
+      border: 1px solid #99f6e4;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .arrow { color: var(--muted); font-weight: bold; }
+    .media-box {
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      text-align: center;
+      background: #f1f5f9;
+      margin-top: 12px;
+    }
+    .media-box p { margin: 6px 0 0; font-size: 0.88rem; color: var(--muted); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding-bottom: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AMB82-mini 串接 Gemma 4 嵌入式視覺辨識專題報告</h1>
+    <p>國立臺灣海洋大學 電機工程學系 EE3B｜01353129 周恩慈</p>
+  </header>
+
+  <main>
+    <section id="sec-1">
+      <h2>1. 專題題目與目標</h2>
+      <p>本專題整合 <strong>AMB82-mini</strong> 開發板與 Android 端 <strong>Gemma 4</strong> 多模態視覺模型，建立一套可攜式邊緣影像擷取與智慧辨識系統，用於即時辨識目標物件（如展示娃娃與文字/算式影像）並輸出結構化說明結果。</p>
+    </section>
+
+    <section id="sec-2">
+      <h2>2. 實作人員</h2>
+      <ul>
+        <li><strong>姓名：</strong>周恩慈</li>
+        <li><strong>學號：</strong>01353129</li>
+        <li><strong>系級：</strong>國立臺灣海洋大學 電機工程學系 EE3B</li>
+      </ul>
+    </section>
+
+    <section id="sec-3">
+      <h2>3. 軟硬體架構與開發環境</h2>
+      <ul>
+        <li><strong>硬體端：</strong>Realtek AMB82-mini（內建攝影機模組與 Wi-Fi）、Android 測試手機。</li>
+        <li><strong>軟體與模型：</strong>Arduino IDE（AMB82-mini 影像擷取與串流）、Android Gemma 4 本地端視覺推論模型、GitHub Pages 靜態報告部署。</li>
+      </ul>
+    </section>
+
+    <section id="sec-4">
+      <h2>4. 系統方塊圖</h2>
+      <div class="flow-box">
+        <div class="node">AMB82-mini 攝影機擷取</div>
+        <div class="arrow">→</div>
+        <div class="node">Wi-Fi 影像傳輸</div>
+        <div class="arrow">→</div>
+        <div class="node">Android 端 Gemma 4 推論</div>
+        <div class="arrow">→</div>
+        <div class="node">文字 / 辨識結果輸出</div>
+      </div>
+    </section>
+
+    <section id="sec-5">
+      <h2>5. 操作流程</h2>
+      <ol>
+        <li>啟動 AMB82-mini 並確認與測試裝置連線至同一區域網路。</li>
+        <li>對準目標物件（如展示娃娃或測試圖像）擷取清晰影像並存檔或串流。</li>
+        <li>將影像匯入 Android 端 Gemma 4 模型，輸入分析提示詞進行多模態推論。</li>
+        <li>檢視模型輸出的辨識說明與驗證結果，並同步記錄於本網頁報告中。</li>
+      </ol>
+    </section>
+
+    <section id="sec-6">
+      <h2>6. 軟硬體整合與除錯</h2>
+      <ul>
         <li><strong>路徑與副檔名比對：</strong>測試時曾因輸入副檔名與實際檔案不一致（如 <code>.jpg</code> 與 <code>.png</code> 混淆）導致找不到影像，改為統一命名並核對大小寫後排除。</li>
         <li><strong>網頁部署快取與檔案位置：</strong>確認 <code>index.html</code> 位於儲存庫根目錄（<code>main</code> 分支）並透過 Actions 追蹤建置狀態，避免出現 404 錯誤。</li>
         <li><strong>傳輸穩定度最佳化：</strong>調整影像解析度與擷取頻率，降低 Wi-Fi 傳輸延遲與模型推論等待時間。</li>
